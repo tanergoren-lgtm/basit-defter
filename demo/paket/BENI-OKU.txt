@@ -1,0 +1,23 @@
+BASİT DEFTER · DEMO (geliştirme sürümü)
+Esnafın diliyle, muhasebe bilmeden kullanılan ön muhasebe programı.
+
+NASIL AÇILIR?
+1. Bu klasördeki "BasitDefter-Demo.exe" dosyasına çift tıklayın.
+2. Windows "Windows bilgisayarınızı korudu" derse: "Ek bilgi" yazısına,
+   sonra "Yine de çalıştır" düğmesine basın. (Program imzasız olduğu için
+   bu uyarı çıkar; programda virüs yoktur.)
+3. Program tarayıcınızda açılır. Şifre: 1923
+4. İlk açılışta kullanım şartlarını okuyup üç kutuyu işaretleyin.
+
+Siyah pencere açık kaldıkça program çalışır; kapatınca program da kapanır.
+
+BİLMENİZ GEREKENLER
+- İçindeki firma, kişi, telefon, adres ve vergi bilgileri tamamen uydurmadır.
+- Kendi kayıtlarınızı ekleyip silebilir, fatura kesip tahsilat yapabilirsiniz.
+  Kayıtlarınız 30 gün bu bilgisayarda saklanır, sonra demo örnek verilerle
+  baştan başlar. Sol menüdeki "Baştan başlat" ile istediğiniz an sıfırlayabilirsiniz.
+- Demoda e-posta gönderme kapalıdır; yazdırma, PDF ve WhatsApp çalışır.
+- Program henüz geliştirme aşamasındadır ve hata içerebilir. Ücretsizdir,
+  "olduğu gibi" verilir; resmî muhasebe ve e-Fatura yerine geçmez.
+
+Basit Defter · Geliştiren: Taner Gören · Türkiye'de geliştirildi

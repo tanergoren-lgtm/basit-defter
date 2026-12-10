@@ -1,0 +1,15 @@
+# Kullanıcı verisi ve yedekler asla depoya girmez
+veri/
+*.db
+*.db-journal
+*.tnry
+# Python
+__pycache__/
+*.pyc
+# Demo derleme çıktıları
+demo/dist/
+demo/ornek.db
+demo/ornek-ekler/
+build/
+*.spec
+demo/.arac-venv/

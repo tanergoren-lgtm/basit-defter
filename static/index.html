@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basit Defter</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/basit-defter-logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <aside id="menu">
+    <button type="button" id="kilitle" class="menu-kilit" data-ikonlu title="Ekranı kilitle" aria-label="Ekranı kilitle">🔒</button>
+    <a class="logo" href="#/"><img src="/basit-defter-logo.svg" alt="Basit Defter"><span>Basit Defter<small id="firma-adi"></small></span></a>
+    <div id="surum_rozet" title="Basit Defter henüz geliştirme aşamasındadır ve hata içerebilir; önemli kayıtlarınızı ayrıca başka yerde de tutun ve düzenli yedek alın.">GELİŞTİRME SÜRÜMÜ</div>
+    <nav>
+      <button type="button" id="ben" data-ikonlu hidden></button>
+      <div id="acik-cari"></div>
+      <a href="#/" data-m="panel">Ana Sayfa</a>
+      <a href="#/cariler" data-m="cariler">Müşteri / Tedarikçi</a>
+      <div class="baslik b-satis">Satış</div>
+      <a href="#/belgeler/fatura?t=satis_fatura" data-m="satis_fatura">Satışlar</a>
+      <a href="#/belgeler/fatura?t=perakende_fatura" data-m="perakende_fatura">Perakende satış fişi</a>
+      <a href="#/belgeler/siparis?t=hepsi" data-m="siparisler">Siparişler</a>
+      <a href="#/belgeler/teklif" data-m="teklif">Teklifler</a>
+      <div class="baslik b-alis">Alış</div>
+      <a href="#/belgeler/fatura?t=alis_fatura" data-m="alis_fatura">Alışlar</a>
+      <div class="baslik">Stok</div>
+      <a href="#/urunler" data-m="urunler">Ürünler ve stoklar</a>
+      <a href="#/depolar" data-m="depolar" class="alt-satir">Depolar</a>
+      <div class="baslik b-finans">Finansal işlemler</div>
+      <a href="#/kasa" data-m="kasa">Kasa ve Banka</a>
+      <a href="#/gun-sonu" data-m="gun-sonu">Gün sonu</a>
+      <a href="#/gelir-gider" data-m="gelir-gider">Gelir / Gider</a>
+      <a href="#/cekler" data-m="cekler">Çek / Senet</a>
+      <a href="#/krediler" data-m="krediler">Krediler</a>
+      <a href="#/personel" data-m="personel">Personel</a>
+      <div class="baslik">Diğer</div>
+      <a href="#/raporlar" data-m="raporlar">Raporlar ve listeler</a>
+      <a href="#/hatirlatmalar" data-m="hatirlatmalar">Hatırlatmalar</a>
+      <a href="#/silinenler" data-m="silinenler">Silinenler</a>
+      <a href="#/ayarlar" data-m="ayarlar">Ayarlar</a>
+      <a href="#/rehber" data-m="rehber">Nasıl yaparım?</a>
+    </nav>
+  </aside>
+  <main id="icerik"></main>
+  <div id="modal-kok"></div>
+  <div id="bildirim"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
