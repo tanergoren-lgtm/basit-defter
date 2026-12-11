@@ -16,9 +16,9 @@ for _akis in (sys.stdout, sys.stderr):
 DONDURULMUS = getattr(sys, "frozen", False)
 KOK = sys._MEIPASS if DONDURULMUS else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERI = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "BasitDefterDemo")
+os.environ.setdefault("MUHASEBE_VERI", VERI)  # deneme için dışarıdan verilebilir
+os.environ.setdefault("MUHASEBE_PORT", "8790")
 os.environ.update({
-    "MUHASEBE_VERI": VERI,
-    "MUHASEBE_PORT": "8790",
     "MUHASEBE_DEMO": "1",
     "MUHASEBE_DEMO_SABLON": os.path.join(KOK, "demo", "ornek.db"),
 })

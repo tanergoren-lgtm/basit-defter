@@ -7,7 +7,8 @@ import json
 import urllib.error
 import urllib.request
 
-B = "http://127.0.0.1:8790/api/"
+import sys
+B = f"http://127.0.0.1:{sys.argv[1] if len(sys.argv) > 1 else 8790}/api/"
 A = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
 
