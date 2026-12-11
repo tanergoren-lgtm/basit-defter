@@ -31,6 +31,10 @@ Ekrana baktığınızda anlarsınız. "Borç", "alacak", "virman", "mizan" gibi 
 
 ## Kolay kullanım
 
+**20 saniyelik tur:** cari aranır, cari kartı açılır, fatura görüntülenip yazdırma penceresi açılır, kısayol menüsü gösterilir.
+
+![Basit Defter turu](docs/gorseller/basit-defter-tur.gif)
+
 | | |
 |---|---|
 | ![Kısayol çubuğu](docs/ekran-goruntuleri/17-kisayol-cubugu.png) **Kısayol çubuğu:** en çok kullandığınız işler sağ üstte; kalanlar "Diğer" menüsünde. Sol menü gruplar hâlinde açılıp kapanır. | ![Kısayolları düzenle](docs/ekran-goruntuleri/18-kisayol-ayarlari.png) **Kısayolları kendiniz düzenleyin:** sürükleyip sıralayın, çubuğa ya da "Diğer"e alın. |

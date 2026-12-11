@@ -17,7 +17,7 @@ ALINACAK = [
     "README.md", "README.en.md", "KULLANIM-SARTLARI.md", "LISANS.md",
     "static/app.js", "static/style.css", "static/index.html", "static/basit-defter-logo.svg",
     "static/giris-gorsel.jpg", "static/tr-bayrak.svg",
-    "docs/ekran-goruntuleri/*.png", "docs/gorseller/kapak.png", "docs/gorseller/sosyal-onizleme.png",
+    "docs/ekran-goruntuleri/*.png", "docs/gorseller/kapak.png", "docs/gorseller/basit-defter-tur.gif", "docs/gorseller/sosyal-onizleme.png",
     "docs/gorseller/kapak.html", "docs/gorseller/uretim/11-shop-hero.png", "docs/ekran_al.py", "docs/yayin_kopyasi.py",
     "dagitim/basit_defter_baslat.py", "dagitim/exe_yap.py", "dagitim/BENI-OKU.txt",
     "demo/demo_baslat.py", "demo/ornek_veri.py", "demo/demo_yap.py", "demo/demo_dene.py", "demo/basit-defter.ico", "demo/paket/BENI-OKU.txt", "demo/urun-fotolari/*.jpg",

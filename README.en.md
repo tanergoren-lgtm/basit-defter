@@ -29,6 +29,8 @@ Free · Works offline · Your data stays on your own computer</p>
 - **No installation, no fees:** download one file and double-click. Free, no subscription, no ads.
 - **Born in a real shop:** designed from the daily needs of a timber merchant's own shop.
 
+![Basit Defter tour](docs/gorseller/basit-defter-tur.gif)
+
 | | |
 |---|---|
 | ![Shortcut bar](docs/ekran-goruntuleri/17-kisayol-cubugu.png) Shortcut bar and "More" menu | ![Edit shortcuts](docs/ekran-goruntuleri/18-kisayol-ayarlari.png) Edit your shortcuts |
