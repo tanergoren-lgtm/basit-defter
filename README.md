@@ -19,6 +19,23 @@ Ekrana baktığınızda anlarsınız. "Borç", "alacak", "virman", "mizan" gibi 
 
 ![Ana sayfa](docs/ekran-goruntuleri/01-ana-sayfa.png)
 
+## Neden Basit Defter?
+
+| | |
+|---|---|
+| **🧾 Muhasebe bilmeden kullanılır** | Ekranda "borç / alacak" yerine "kim bana ne kadar borçlu" yazar. Esnaf defterini nasıl tutuyorsa program da öyle çalışır. |
+| **⚡ Her iş tek tıkla** | Ana sayfadaki renkli kutulardan satış faturası, tahsilat, teklif, alış tek tıkla açılır. Hangi kutuların görüneceğini siz seçersiniz. |
+| **🔒 Verileriniz sizde** | İnternet gerekmez, üyelik yoktur. Bütün kayıtlar kendi bilgisayarınızda durur; hiçbir yere gönderilmez. |
+| **📦 Kurulum yok, ücret yok** | Tek bir dosyayı indirip çift tıklarsınız. Ücretsizdir; aylık abonelik, kullanıcı sınırı, reklam yoktur. |
+| **🤝 Gerçek bir dükkânda doğdu** | Bir kereste esnafının kendi dükkânındaki günlük ihtiyaçlardan, yıllarca farklı muhasebe programları kullanmış biri tarafından tasarlandı. |
+
+## Kolay kullanım
+
+| | |
+|---|---|
+| ![Kısayol çubuğu](docs/ekran-goruntuleri/17-kisayol-cubugu.png) **Kısayol çubuğu:** en çok kullandığınız işler sağ üstte; kalanlar "Diğer" menüsünde. Sol menü gruplar hâlinde açılıp kapanır. | ![Kısayolları düzenle](docs/ekran-goruntuleri/18-kisayol-ayarlari.png) **Kısayolları kendiniz düzenleyin:** sürükleyip sıralayın, çubuğa ya da "Diğer"e alın. |
+| ![Yazdır / gönder](docs/ekran-goruntuleri/19-yazdir-gonder.png) **Yazdır, PDF, WhatsApp:** fatura, teklif, proforma, teslim fişi şablonları; bakiyeli ya da bakiyesiz. | ![Nasıl yaparım](docs/ekran-goruntuleri/16-nasil-yaparim.png) **Takıldığınızda:** program içindeki "Nasıl yaparım?" rehberi adım adım anlatır. |
+
 ## Neler yapar?
 
 - **Veresiye defteri:** Kime ne verdiniz, kim ne kadar ödedi, kimde ne kadar alacağınız kaldı, siz kime ne kadar borçlusunuz, hepsi tek bakışta görünür. Defter tutar gibi kullanırsınız, ama hesap hiç şaşmaz. Müşteri "haftaya veririm" dediyse program size zamanı gelince hatırlatır.

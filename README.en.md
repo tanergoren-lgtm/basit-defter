@@ -21,6 +21,19 @@ Free · Works offline · Your data stays on your own computer</p>
 
 ![Home screen](docs/ekran-goruntuleri/01-ana-sayfa.png)
 
+## Why Basit Defter?
+
+- **No accounting knowledge needed:** the screen says "who owes me how much", not "debit / credit".
+- **One click for everyday work:** coloured shortcuts for sales invoice, collection, quote and purchase; you choose which ones appear.
+- **Your data stays with you:** works offline, no account, nothing is sent anywhere.
+- **No installation, no fees:** download one file and double-click. Free, no subscription, no ads.
+- **Born in a real shop:** designed from the daily needs of a timber merchant's own shop.
+
+| | |
+|---|---|
+| ![Shortcut bar](docs/ekran-goruntuleri/17-kisayol-cubugu.png) Shortcut bar and "More" menu | ![Edit shortcuts](docs/ekran-goruntuleri/18-kisayol-ayarlari.png) Edit your shortcuts |
+| ![Print / send](docs/ekran-goruntuleri/19-yazdir-gonder.png) Print, PDF, WhatsApp | ![Help](docs/ekran-goruntuleri/16-nasil-yaparim.png) Built-in "How do I…?" guide |
+
 ## What it does
 
 - **Customer credit book (veresiye):** balances, overdue amounts and payment promises for every customer and supplier at a glance, with reminders.
