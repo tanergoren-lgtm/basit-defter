@@ -7,7 +7,7 @@
 <p align="center"><b>Simple bookkeeping for small shopkeepers, in plain Turkish. No accounting knowledge needed.</b><br>
 Free · Works offline · Your data stays on your own computer</p>
 
-<p align="center"><a href="https://drive.google.com/file/d/1_H4rpa-rke6cOBkMtgvmPRvgwPJb-vha/view?usp=drivesdk"><b>⬇ Download the demo (Windows, no installation)</b></a></p>
+<p align="center"><a href="https://github.com/tanergoren-lgtm/basit-defter/releases/latest/download/BasitDefter.zip"><b>⬇ Download the program (Windows, single file, no installation)</b></a> &nbsp;·&nbsp; <a href="https://drive.google.com/file/d/1_H4rpa-rke6cOBkMtgvmPRvgwPJb-vha/view?usp=drivesdk"><b>Demo with sample data</b></a></p>
 
 <p align="center"><a href="README.md">Türkçe</a> · English</p>
 
@@ -47,11 +47,14 @@ All company names, people, phone numbers, addresses, tax numbers and e-mail addr
 
 ## Installation (Windows)
 
-1. Install [Python 3](https://www.python.org/downloads/) (tick "Add Python to PATH").
-2. Download this repository (**Code → Download ZIP**) and unzip it.
-3. Double-click `Baslat.bat`. The program opens in your browser at `http://127.0.0.1:8765`.
+1. Download [BasitDefter.zip](https://github.com/tanergoren-lgtm/basit-defter/releases/latest/download/BasitDefter.zip) and unzip it.
+2. Put **BasitDefter.exe** in any folder and double-click it. No installation is needed.
+3. If Windows shows "Windows protected your PC", click "More info → Run anyway" (the program is not code-signed).
+4. The program opens in your browser. First password: **1923**; you are asked to set your own right away.
 
-No extra packages are needed. On first start you are asked to read and accept the terms of use (in Turkish).
+Your data stays on your computer in `%LOCALAPPDATA%\BasitDefter`. To update, download the new exe from [Releases](https://github.com/tanergoren-lgtm/basit-defter/releases/latest) and replace the old one; your records stay.
+
+From source: install [Python 3](https://www.python.org/downloads/), download this repository (**Code → Download ZIP**), unzip it and double-click `Baslat.bat`. No extra packages are needed. On first start you are asked to read and accept the terms of use (in Turkish).
 
 ## License and terms
 

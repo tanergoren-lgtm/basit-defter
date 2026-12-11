@@ -1,0 +1,38 @@
+BASİT DEFTER (geliştirme sürümü)
+Esnafın diliyle, muhasebe bilmeden kullanılan ön muhasebe programı. Ücretsizdir.
+
+NASIL AÇILIR?
+1. "BasitDefter.exe" dosyasını istediğiniz bir klasöre koyun (ör. Masaüstü)
+   ve çift tıklayın. Kurulum gerekmez.
+2. Windows "Windows bilgisayarınızı korudu" derse: "Ek bilgi" yazısına,
+   sonra "Yine de çalıştır" düğmesine basın. (Program imzasız olduğu için
+   bu uyarı çıkar.)
+3. Program tarayıcınızda açılır. İlk şifre: 1923
+   Program sizden hemen kendi şifrenizi belirlemenizi ister.
+4. Kullanım şartlarını okuyup üç kutuyu işaretleyin.
+5. Ayarlar -> Firma bölümünden firma adınızı, telefonunuzu ve logonuzu girin.
+
+Siyah pencere açık kaldıkça program çalışır; kapatınca program da kapanır.
+Programı her açışınızda bu exe'ye çift tıklamanız yeterlidir.
+
+VERİLERİNİZ NEREDE?
+- Bütün kayıtlarınız yalnız bu bilgisayarda, şu klasörde durur:
+  %LOCALAPPDATA%\BasitDefter
+  (Dosya Gezgini'nin adres çubuğuna yazıp Enter'a basarak açabilirsiniz.)
+- Hiçbir bilgi geliştiriciye ya da internete gönderilmez.
+- Ayarlar -> Şifre ve yedek bölümünden bilgisayar dışına (USB bellek,
+  Google Drive / OneDrive klasörü) yedek yerini mutlaka seçin.
+
+YENİ SÜRÜM ÇIKINCA
+- Yeni "BasitDefter.exe"yi indirip eskisinin yerine koyun. Kayıtlarınız
+  yukarıdaki klasörde olduğu için kaybolmaz. Program açılışta otomatik
+  yedek alır.
+
+BİLMENİZ GEREKENLER
+- Program henüz geliştirme aşamasındadır ve hata içerebilir. Ücretsizdir,
+  "olduğu gibi" verilir; resmî muhasebe ve e-Fatura yerine geçmez.
+  Rakamları kontrol etmek ve düzenli yedek almak sizin görevinizdir.
+- Kullanım şartlarının tamamı programda Ayarlar -> Hakkında bölümündedir.
+
+Basit Defter · Geliştiren: Taner Gören · Türkiye'de geliştirildi
+https://github.com/tanergoren-lgtm/basit-defter

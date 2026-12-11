@@ -7,7 +7,7 @@
 <p align="center"><b>Esnafın diliyle konuşan, muhasebe bilmeden kullanılan sade bir ön muhasebe programı.</b><br>
 Ücretsizdir · İnternet gerekmez · Verileriniz kendi bilgisayarınızda kalır</p>
 
-<p align="center"><a href="https://drive.google.com/file/d/1_H4rpa-rke6cOBkMtgvmPRvgwPJb-vha/view?usp=drivesdk"><b>⬇ Demoyu indir (Windows, kurulum gerekmez)</b></a></p>
+<p align="center"><a href="https://github.com/tanergoren-lgtm/basit-defter/releases/latest/download/BasitDefter.zip"><b>⬇ Programı indir (Windows, tek dosya, kurulum gerekmez)</b></a> &nbsp;·&nbsp; <a href="https://drive.google.com/file/d/1_H4rpa-rke6cOBkMtgvmPRvgwPJb-vha/view?usp=drivesdk"><b>Örnek verili demoyu indir</b></a></p>
 
 <p align="center">Türkçe · <a href="README.en.md">English</a></p>
 
@@ -63,15 +63,22 @@ Program **iç kayıt** içindir; resmî e-Fatura / e-Arşiv / beyanname yerine g
 
 ## Kurulum
 
-1. Bilgisayarınıza [Python 3](https://www.python.org/downloads/) kurun (kurarken "Add Python to PATH" kutusunu işaretleyin).
-2. Bu sayfanın sağ üstündeki **Code → Download ZIP** ile programı indirip bir klasöre açın.
-3. `Baslat.bat` dosyasına çift tıklayın. Program tarayıcınızda kendiliğinden açılır.
+**Kolay yol (önerilen):**
 
-Siyah pencere açık kaldıkça program çalışır; kapatınca program da kapanır. Ek paket kurulmaz. İlk açılışta kullanım şartlarını okuyup kabul etmeniz istenir.
+1. [BasitDefter.zip](https://github.com/tanergoren-lgtm/basit-defter/releases/latest/download/BasitDefter.zip) dosyasını indirin ve açın.
+2. **BasitDefter.exe**'yi istediğiniz bir klasöre (ör. Masaüstü) koyup çift tıklayın. Kurulum gerekmez.
+3. Windows "bilgisayarınızı korudu" uyarısı verirse "Ek bilgi → Yine de çalıştır" deyin (program imzasız olduğu için çıkar).
+4. Program tarayıcınızda açılır. İlk şifre **1923**; program sizden hemen kendi şifrenizi belirlemenizi ister.
+
+Yeni sürüm çıkınca [Sürümler](https://github.com/tanergoren-lgtm/basit-defter/releases/latest) sayfasından yeni exe'yi indirip eskisinin yerine koymanız yeterlidir; kayıtlarınız yerinde kalır.
+
+**Kaynak koddan (Python bilenler için):** [Python 3](https://www.python.org/downloads/) kurun, bu sayfadan **Code → Download ZIP** ile indirip açın ve `Baslat.bat`'a çift tıklayın.
+
+Siyah pencere açık kaldıkça program çalışır; kapatınca program da kapanır. İlk açılışta kullanım şartlarını okuyup kabul etmeniz istenir.
 
 ## Verileriniz
 
-- Bütün kayıtlar kendi bilgisayarınızda, programın `veri` klasöründe durur. Hiçbir yere gönderilmez.
+- Bütün kayıtlar kendi bilgisayarınızda durur: exe ile kullanıyorsanız `%LOCALAPPDATA%\BasitDefter` klasöründe, kaynak koddan çalıştırıyorsanız programın `veri` klasöründe. Hiçbir yere gönderilmez.
 - Program her gün kendiliğinden yedek almaya çalışır; yine de ayrıca dış yedek almanız önerilir. Ayarlar → Şifre ve yedek bölümünden USB belleğe ya da e-postanıza yedek alabilirsiniz. Yedeklerin düzenli alınması ve saklanması kullanıcının sorumluluğundadır.
 
 ## Neden yapıldı?

@@ -8,6 +8,7 @@ __pycache__/
 *.pyc
 # Demo derleme çıktıları
 demo/dist/
+dagitim/dist/
 demo/ornek.db
 demo/ornek-ekler/
 build/
