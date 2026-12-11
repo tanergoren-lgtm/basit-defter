@@ -188,8 +188,10 @@ function yetkiStil() {
     if (!Y('kasa')) g.push('a[href^="#/hesap/"]');
     if (!Y('maliyet')) g.push('[data-yon="alis"]');
     Object.entries(MENU_YETKI).forEach(([k, f]) => { if (!f()) g.push(`#menu nav a[data-m="${k}"]`); });
-    if (!['kasa', 'gun-sonu', 'gelir-gider', 'cekler', 'krediler', 'personel'].some(k => MENU_YETKI[k]())) g.push('#menu .baslik.b-finans');
-    if (!Y('alis')) g.push('#menu .baslik.b-alis'); if (!Y('satis') && !Y('alis')) g.push('#menu .baslik.b-satis');
+    if (!['kasa', 'gun-sonu', 'gelir-gider', 'cekler', 'krediler', 'personel'].some(k => MENU_YETKI[k]())) g.push('#menu .mgrup.b-finans');
+    if (!['satis_fatura', 'perakende_fatura', 'teklif', 'siparisler'].some(k => MENU_YETKI[k]())) g.push('#menu .mgrup.b-satis');
+    if (!MENU_YETKI.alis_fatura()) g.push('#menu .mgrup.b-alis');
+    if (!MENU_YETKI.urunler()) g.push('#menu .mgrup.b-stok');
   }
   st.textContent = g.length ? g.map(x => `${x} { display: none !important; }`).join('\n') : '';
 }
@@ -1044,7 +1046,28 @@ const ROTALAR = [
   [/^\/gun-sonu$/, 'gun-sonu', sayfaGunSonu],
 ];
 const MENU_ES = { satis_siparis: 'siparisler', alis_siparis: 'siparisler', hepsi: 'siparisler', satis_iade: 'satis_fatura', alis_iade: 'alis_fatura', listeler: 'raporlar', yazdirma: 'ayarlar' };  // sekme olan sayfalar → menü satırı
-function menuIsaretle(m) { m = MENU_ES[m] || m; $$('#menu nav a').forEach(a => a.classList.toggle('aktif', a.dataset.m === m)); }
+function menuIsaretle(m) {
+  m = MENU_ES[m] || m; $$('#menu nav a').forEach(a => a.classList.toggle('aktif', a.dataset.m === m));
+  $$('#menu .mgrup').forEach(g => { const ic = !!$('a.aktif', g); g.classList.toggle('ici-aktif', ic); if (ic) mgrupAc(g, true); });
+}
+/* Sol menü grupları (SATIŞ, ALIŞ, STOK, FİNANS, DİĞER; altın başlık): tıklayınca açılır / kapanır, tercih hatırlanır;
+   bulunduğun sayfanın grubu kendiliğinden açılır. */
+const MGRUP_ANAHTAR = 'bd_menu_acik', MGRUP_HEPSI = ['satis', 'alis', 'stok', 'finans', 'diger'];
+function mgrupAcikler() { try { const x = JSON.parse(localStorage.getItem(MGRUP_ANAHTAR)); return Array.isArray(x) ? x : MGRUP_HEPSI; } catch { return MGRUP_HEPSI; } }
+function mgrupAc(g, acik) {
+  g.classList.toggle('kapali', !acik); const b = $('.mgrup-bas', g); if (b) b.setAttribute('aria-expanded', acik ? 'true' : 'false');
+  const l = new Set(mgrupAcikler()); acik ? l.add(g.dataset.g) : l.delete(g.dataset.g);
+  try { localStorage.setItem(MGRUP_ANAHTAR, JSON.stringify([...l])); } catch {}
+}
+function menuGruplari() {
+  const acik = mgrupAcikler();
+  $$('#menu .mgrup').forEach(g => {
+    const b = $('.mgrup-bas', g); if (!b || b.dataset.hazir) return; b.dataset.hazir = '1';
+    b.insertAdjacentHTML('afterbegin', ikonSvg(b.dataset.mi));
+    g.classList.toggle('kapali', !acik.includes(g.dataset.g)); b.setAttribute('aria-expanded', acik.includes(g.dataset.g) ? 'true' : 'false');
+    b.onclick = () => mgrupAc(g, g.classList.contains('kapali'));
+  });
+}
 function grupTur(tur) { return tur === 'teklif' ? 'teklif' : tur.endsWith('siparis') ? 'siparis' : 'fatura'; }
 function hashParcala() {
   const h = location.hash.replace(/^#/, '') || '/';
@@ -1258,6 +1281,92 @@ const UYG_OZEL = {
   teklif: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-5"/>',
   atac: '<path d="m21 11-8.6 8.6a5 5 0 0 1-7-7L13.5 4.4a3.3 3.3 0 0 1 4.7 4.7L10 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7.5"/>',
 };
+/* Ana sayfa kısayol çubuğu (2026-12-11): en çok kullanılanlar çubukta, kalanlar "Diğer" menüsünde.
+   Sıra ve yer (çubuk / Diğer) kullanıcıya göre bu tarayıcıda saklanır; Ayarlar → Kısayollar ya da "Kısayolları düzenle". */
+const KISAYOLLAR = [
+  { k: 'satis', ad: 'Satış faturası', ikon: 'fatura', renk: 'mavi', git: '#/belge/yeni/satis_fatura', y: () => Y('satis', 2) },
+  { k: 'tahsilat', ad: 'Tahsilat', ikon: 'tahsilat', renk: 'yesil', f: 'tahsilat', y: () => Y('tahsilat', 2) },
+  { k: 'teklif', ad: 'Teklif', ikon: 'teklif', renk: 'turuncu', git: '#/belge/yeni/teklif', y: () => Y('satis', 2) },
+  { k: 'alis', ad: 'Alış faturası', ikon: 'kamyon', renk: 'turkuaz', git: '#/belge/yeni/alis_fatura', y: () => Y('alis', 2) },
+  { k: 'perakende', ad: 'Perakende', ikon: 'fis', renk: 'turkuaz', git: '#/belge/yeni/perakende_fatura', y: () => Y('satis', 2) },
+  { k: 'odeme', ad: 'Ödeme', ikon: 'odeme', renk: 'pembe', f: 'odeme', y: () => Y('odeme', 2) },
+  { k: 'gider', ad: 'Gider', ikon: 'fis', renk: 'kirmizi', f: 'gider', y: () => Y('odeme', 2) },
+  { k: 'hatirlatma', ad: 'Hatırlatma', ikon: 'takvim', renk: 'mor', f: 'hatirlatma', y: () => yoneticiMi() || cariYazar() || Y('stok', 2) },
+  { k: 'stok', ad: 'Stok / sayım', ikon: 'stok', renk: 'mor', f: 'stok', y: () => Y('stok', 2) },
+  { k: 'teslim', ad: 'Teslim bekleyen', ikon: 'kamyon', renk: 'mavi', git: '#/belgeler/siparis?g=bekleyen&t=hepsi', y: () => MENU_YETKI.siparisler() },
+];
+const KS_CUBUK = ['satis', 'tahsilat', 'teklif', 'alis'], KS_EN_COK = 6;
+const ksAnahtar = () => 'bd_kisayol_' + (BEN && BEN.id != null ? BEN.id : 'x');
+function ksDuzen() {  // [{ k, c }]: c = çubukta
+  let l = []; try { l = JSON.parse(localStorage.getItem(ksAnahtar())) || []; } catch { l = []; }
+  l = Array.isArray(l) ? l.filter(x => x && KISAYOLLAR.some(s => s.k === x.k)) : [];
+  if (!l.length) return [...KS_CUBUK.map(k => ({ k, c: true })), ...KISAYOLLAR.filter(s => !KS_CUBUK.includes(s.k)).map(s => ({ k: s.k, c: false }))];
+  KISAYOLLAR.forEach(s => { if (!l.some(x => x.k === s.k)) l.push({ k: s.k, c: false }); });
+  return l;
+}
+function ksKaydet(l) { try { localStorage.setItem(ksAnahtar(), JSON.stringify(l)); } catch { /* sessiz */ } }
+const KS_DIGER_IKON = '<span class="uyg-ikon ui-gri"><svg class="ikon" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></span>';
+function kisayolCubugu() {
+  const l = ksDuzen().map(x => ({ ...KISAYOLLAR.find(s => s.k === x.k), c: x.c })).filter(s => s.y());
+  const kutu = s => s.git ? `<a class="uyg" href="${s.git}" data-ks="${s.k}">${uygIkon(s.ikon, s.renk)}<span>${s.ad}</span></a>`
+    : `<div class="uyg" role="button" tabindex="0" data-ks="${s.k}">${uygIkon(s.ikon, s.renk)}<span>${s.ad}</span></div>`;
+  const satir = s => s.git ? `<a class="ks-mi" href="${s.git}" data-ks="${s.k}">${uygIkon(s.ikon, s.renk, true)}${s.ad}</a>`
+    : `<button type="button" class="ks-mi" data-ikonlu data-ks="${s.k}">${uygIkon(s.ikon, s.renk, true)}${s.ad}</button>`;
+  const diger = l.filter(s => !s.c);
+  return `<div class="uyg-sira ks-cubuk">${l.filter(s => s.c).map(kutu).join('')}
+    <div class="uyg ks-diger" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">${KS_DIGER_IKON}<span>Diğer</span>
+      <div class="ks-menu" hidden>${diger.map(satir).join('')}${diger.length ? '<hr>' : ''}<button type="button" class="ks-mi ks-duzen" data-ikonlu>⚙ Kısayolları düzenle</button></div></div></div>`;
+}
+async function ksCalistir(k) {
+  const s = KISAYOLLAR.find(x => x.k === k); if (!s || s.git) return;
+  if (['tahsilat', 'odeme', 'gider'].includes(s.f)) { if (await hareketFormu(s.f)) { bildir('Kaydedildi.'); yenile(); } }
+  else if (s.f === 'hatirlatma') { if (await hatirlatmaFormu()) { bildir('Hatırlatma eklendi.'); yenile(); } }
+  else if (s.f === 'stok') { if (await stokFormu()) { bildir('Stok güncellendi.'); yenile(); } }
+}
+function kisayolBagla() {
+  const d = $('.ks-diger'), m = d && $('.ks-menu', d);
+  const dis = e => { if (d && !d.contains(e.target)) kapat(); };
+  const kapat = () => { if (!m) return; m.hidden = true; d.setAttribute('aria-expanded', 'false'); document.removeEventListener('mousedown', dis); };
+  $$('.ks-cubuk [data-ks]').forEach(e => {
+    if (e.tagName === 'A') { e.addEventListener('click', kapat); return; }
+    e.onclick = ev => { ev.stopPropagation(); kapat(); ksCalistir(e.dataset.ks); };
+    e.onkeydown = x => { if (x.key === 'Enter') e.click(); };
+  });
+  if (!d) return;
+  d.onclick = e => { if (e.target.closest('.ks-menu')) return; if (m.hidden) { m.hidden = false; d.setAttribute('aria-expanded', 'true'); document.addEventListener('mousedown', dis); } else kapat(); };
+  d.onkeydown = e => { if (e.key === 'Escape') kapat(); else if (e.key === 'Enter' && e.target === d) d.click(); };
+  $('.ks-duzen', m).onclick = e => { e.stopPropagation(); kapat(); kisayolDuzenle(); };
+}
+function ksEditor(kok) {
+  let l = ksDuzen(), surukle = null;
+  const degis = yeni => { l = yeni; ksKaydet(l); ciz(); };
+  const ciz = () => {
+    kok.innerHTML = `<p class="soluk" style="margin-top:0">Sürükleyip ya da oklarla sıralayın. Etikete tıklayınca çubuk ↔ Diğer arasında yer değiştirir. Çubukta en fazla ${KS_EN_COK}.</p>
+      <div class="ks-liste">${l.map((x, i) => { const s = KISAYOLLAR.find(z => z.k === x.k), yok = !s.y();
+        return `<div class="ks-sr${yok ? ' yok' : ''}" draggable="true" data-i="${i}"><span class="ks-tut" aria-hidden="true">⠿</span>${uygIkon(s.ikon, s.renk, true)}<span class="ks-ad">${s.ad}${yok ? ' <small class="soluk">(yetkiniz yok, görünmez)</small>' : ''}</span>
+          <button type="button" class="kucuk ks-yer ${x.c ? 'c' : 'd'}" data-ikonlu data-yer="${i}">${x.c ? 'Çubukta' : 'Diğer'}</button>
+          <button type="button" class="kucuk" data-ikonlu data-ok="${i},-1" aria-label="Yukarı" ${i ? '' : 'disabled'}>↑</button><button type="button" class="kucuk" data-ikonlu data-ok="${i},1" aria-label="Aşağı" ${i < l.length - 1 ? '' : 'disabled'}>↓</button></div>`; }).join('')}</div>
+      <div class="islemler"><button type="button" class="kucuk" data-ikonlu data-ks-sifirla>Varsayılana dön</button></div>`;
+    $$('[data-yer]', kok).forEach(b => b.onclick = () => { const i = +b.dataset.yer;
+      if (!l[i].c && l.filter(x => x.c).length >= KS_EN_COK) return bildir(`Çubukta en fazla ${KS_EN_COK} kısayol olabilir; önce birini "Diğer"e alın.`, true);
+      degis(l.map((x, j) => j === i ? { ...x, c: !x.c } : x)); });
+    $$('[data-ok]', kok).forEach(b => b.onclick = () => { const [i, y] = b.dataset.ok.split(',').map(Number), n = [...l]; [n[i], n[i + y]] = [n[i + y], n[i]]; degis(n); });
+    $('[data-ks-sifirla]', kok).onclick = () => { try { localStorage.removeItem(ksAnahtar()); } catch { /* sessiz */ } l = ksDuzen(); ciz(); };
+    $$('.ks-sr', kok).forEach(r => {
+      r.ondragstart = e => { surukle = +r.dataset.i; e.dataTransfer.effectAllowed = 'move'; r.classList.add('suruk'); };
+      r.ondragend = () => r.classList.remove('suruk');
+      r.ondragover = e => { e.preventDefault(); r.classList.add('ust'); };
+      r.ondragleave = () => r.classList.remove('ust');
+      r.ondrop = e => { e.preventDefault(); const h = +r.dataset.i; if (surukle == null || surukle === h) return ciz(); const n = [...l], [x] = n.splice(surukle, 1); n.splice(h, 0, x); surukle = null; degis(n); };
+    });
+  };
+  ciz();
+}
+function kisayolDuzenle() {
+  const { arka } = modalAc({ baslik: 'Kısayolları düzenle', govde: '<div id="ks_ed"></div>', kapaninca: yenile,
+    dugmeler: [{ metin: 'Tamam', sinif: 'ana', tikla: k => { k(); yenile(); } }] });
+  ksEditor($('#ks_ed', arka));
+}
 function uygIkon(ad, renk, kucuk = false) {
   const svg = UYG_OZEL[ad] ? `<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UYG_OZEL[ad]}</svg>` : ikonSvg(ad);
   return `<span class="uyg-ikon ui-${renk}${kucuk ? ' kucuk' : ''}">${svg}</span>`;
@@ -1275,9 +1384,7 @@ async function sayfaPanelSade() {
   const kritik = urunler.filter(u => u.aktif && u.kritik_stok && u.stok <= u.kritik_stok), saat = new Date().getHours(), isler = tk.ogeler.filter(x => x.tur !== 'hatirlatma');
   const kis = (git, ikon, renk, ad) => `<a class="uyg" href="${git}">${uygIkon(ikon, renk)}<span>${ad}</span></a>`, dug = (id, ikon, renk, ad) => `<div class="uyg" id="${id}" role="button" tabindex="0">${uygIkon(ikon, renk)}<span>${ad}</span></div>`;
   icerik().innerHTML = `<div class="karsilama"><img src="/basit-defter-logo.svg" alt="" id="k_logo"><div class="k-yazi"><h1>${saat < 12 ? 'Günaydın' : saat < 18 ? 'İyi günler' : 'İyi akşamlar'} ${esc(BEN.ad)}</h1></div>
-      <div class="uyg-sira">${Y('satis', 2) ? kis('#/belge/yeni/teklif', 'teklif', 'turuncu', 'Teklif') + kis('#/belge/yeni/satis_fatura', 'fatura', 'mavi', 'Satış faturası') + kis('#/belge/yeni/perakende_fatura', 'fis', 'turkuaz', 'Perakende') : ''}
-        ${Y('tahsilat', 2) ? dug('h-tahsilat', 'tahsilat', 'yesil', 'Tahsilat') : ''}${Y('alis', 2) ? kis('#/belge/yeni/alis_fatura', 'kamyon', 'turkuaz', 'Alış faturası') : ''}${Y('odeme', 2) ? dug('h-odeme', 'odeme', 'pembe', 'Ödeme') + dug('h-gider', 'fis', 'kirmizi', 'Gider') : ''}
-        ${Y('stok', 2) ? dug('h-stok', 'stok', 'mor', 'Stok / sayım') : ''}${MENU_YETKI.siparisler() ? kis('#/belgeler/siparis?g=bekleyen&t=hepsi', 'kamyon', 'mavi', 'Teslim bekleyen') : ''}${dug('h-hatirlatma', 'takvim', 'mor', 'Hatırlatma')}</div>
+      ${kisayolCubugu()}
       ${Y('fiyat') ? '<div class="k-cari"><input id="k_cari_ara" placeholder="Cari ara: ad, telefon…" autocomplete="off"><a class="btn renkli r-turkuaz" href="#/cariler">Cari listesi</a></div>' : ''}</div>
     <div class="izgara-2">
       ${isler.length ? `<div class="kart"><h2>Bu hafta</h2>${isListesi(isler, '')}</div>` : ''}
@@ -1286,9 +1393,7 @@ async function sayfaPanelSade() {
       ${Y('stok') ? `<div class="kart"><h2>Kritik stok</h2>${tablo([{ b: 'Ürün', d: u => esc(u.ad) }, { b: 'Stok', s: 'sag', d: u => `<span class="negatif">${sayi(u.stok)} ${esc(u.birim || '')}</span>` }], kritik.slice(0, 12), { bos: 'Kritik seviyede ürün yok.', link: u => '#/urun/' + u.id })}</div>` : ''}</div>`;
   GET('ayarlar').then(x => { const l = $('#k_logo'); if (l && x.firma_logo) { l.src = logoAdres(x); l.classList.add('firma-logo'); } }).catch(() => {});
   const bag = (id, f) => { const e = $('#' + id); if (e) { e.onclick = f; e.onkeydown = x => { if (x.key === 'Enter') f(); }; } };
-  [['h-tahsilat', 'tahsilat'], ['h-odeme', 'odeme'], ['h-gider', 'gider']].forEach(([id, t]) => bag(id, async () => { if (await hareketFormu(t)) { bildir('Kaydedildi.'); yenile(); } }));
-  bag('h-stok', async () => { if (await stokFormu()) { bildir('Stok güncellendi.'); yenile(); } });
-  bag('h-hatirlatma', async () => { if (await hatirlatmaFormu()) { bildir('Hatırlatma eklendi.'); yenile(); } });
+  kisayolBagla();
   $$('[data-tamam]').forEach(b => b.onclick = async () => { await dene(() => PUT('hatirlatmalar/' + b.dataset.tamam, { tamamlandi: 1 })); yenile(); });
   $$('[data-git]').forEach(b => b.onclick = () => kisayolaGit(b.dataset.git));
   const ara = $('#k_cari_ara');
@@ -1323,16 +1428,7 @@ async function sayfaPanel() {
       <div class="k-yazi"><h1>${selam}</h1>
         <div class="soluk">${esc(a.firma_unvan || '')} · ${esc(gunAdi)}</div>
         <div class="k-ozet">${ozetYazi}</div>${yd && yd.son ? `<a class="k-yedek" href="#/ayarlar?b=yedek">💾 Son yedek: ${yedekZaman(yd.son)}</a>` : ''}</div>
-      <div class="uyg-sira">
-        <a class="uyg" href="#/belge/yeni/teklif">${uygIkon('teklif', 'turuncu')}<span>Teklif</span></a>
-        <a class="uyg" href="#/belge/yeni/satis_fatura">${uygIkon('fatura', 'mavi')}<span>Satış faturası</span></a>
-        <a class="uyg" href="#/belge/yeni/perakende_fatura">${uygIkon('fis', 'turkuaz')}<span>Perakende</span></a>
-        <div class="uyg" id="h-tahsilat" role="button" tabindex="0">${uygIkon('tahsilat', 'yesil')}<span>Tahsilat</span></div>
-        <a class="uyg" href="#/belge/yeni/alis_fatura">${uygIkon('kamyon', 'turkuaz')}<span>Alış faturası</span></a>
-        <div class="uyg" id="h-odeme" role="button" tabindex="0">${uygIkon('odeme', 'pembe')}<span>Ödeme</span></div>
-        <div class="uyg" id="h-gider" role="button" tabindex="0">${uygIkon('fis', 'kirmizi')}<span>Gider</span></div>
-        <div class="uyg" id="h-hatirlatma" role="button" tabindex="0">${uygIkon('takvim', 'mor')}<span>Hatırlatma</span></div>
-      </div>
+      ${kisayolCubugu()}
       <div class="k-cari">
         <input id="k_cari_ara" placeholder="Cari ara: ad, telefon, vergi no… (Enter ile git)" autocomplete="off">
         <a class="btn renkli r-turkuaz" href="#/cariler">Cari listesi</a>
@@ -1435,13 +1531,10 @@ async function sayfaPanel() {
   $$('.panel-duzen .kart').forEach((k, n) => { const [renk, ik] = PK[n] || PK[0]; k.classList.add('pk', 'pk-' + renk);
     const h = $('h2', k); if (h) h.insertAdjacentHTML('afterbegin', uygIkon(ik, renk, true)); });
   GET('ayarlar').then(x => { const l = $('#k_logo'); if (l && x.firma_logo) { l.src = logoAdres(x); l.classList.add('firma-logo'); } }).catch(() => {});
-  ['#h-tahsilat', '#h-odeme', '#h-gider', '#h-hatirlatma'].forEach(q2 => $(q2).addEventListener('keydown', e => { if (e.key === 'Enter') e.currentTarget.click(); }));
   $('#k_yeni_cari').onclick = async () => { const c = await cariFormu({ unvan: kAra.value.trim() }); if (c && c.id) location.hash = '#/cari/' + c.id; };
   setTimeout(() => kAra.focus(), 50);
-  $('#h-tahsilat').onclick = async () => { if (await hareketFormu('tahsilat')) { bildir('Tahsilat kaydedildi.'); yenile(); } };
-  $('#h-odeme').onclick = async () => { if (await hareketFormu('odeme')) { bildir('Ödeme kaydedildi.'); yenile(); } };
-  $('#h-gider').onclick = async () => { if (await hareketFormu('gider')) { bildir('Gider kaydedildi.'); yenile(); } };
-  ['#h-hatirlatma', '#h-hatirlatma2'].forEach(s => $(s).onclick = async () => { if (await hatirlatmaFormu()) { bildir('Hatırlatma eklendi.'); yenile(); } });
+  $$('#h-hatirlatma2').forEach(s => s.onclick = async () => { if (await hatirlatmaFormu()) { bildir('Hatırlatma eklendi.'); yenile(); } });
+  kisayolBagla();
   $$('[data-tamam]').forEach(b => b.onclick = async () => { await dene(() => PUT('hatirlatmalar/' + b.dataset.tamam, { tamamlandi: 1 })); bildir('Tamamlandı.'); yenile(); });
   $$('[data-git]').forEach(b => b.onclick = () => kisayolaGit(b.dataset.git));
   linkleriBagla();
@@ -7086,9 +7179,10 @@ async function sayfaAyarlar(q = {}) {
     { ad: 'firma_adres', etiket: 'Adres', tip: 'textarea', tam: true },
     { ad: 'belge_notu', etiket: 'Belge alt notu (ör. teklif şartları)', tip: 'textarea', tam: true },
   ];
-  const SEK = [['firma', 'Firma', 'mavi', 'ev'], ['yazdirma', 'Yazdırma', 'mor', 'yazdir'], ['eposta', 'E-posta', 'turuncu', 'eposta'], ['gorunum', 'Görünüm', 'turkuaz', 'ayar'], ['sifre', 'Şifre ve yedek', 'yesil', 'arsiv'], ['kullanici', 'Kullanıcılar', 'kirmizi', 'kisiler'], ['hakkinda', 'Hakkında', 'lacivert', 'soru']];
+  const SEK = [['firma', 'Firma', 'mavi', 'ev'], ['yazdirma', 'Yazdırma', 'mor', 'yazdir'], ['eposta', 'E-posta', 'turuncu', 'eposta'], ['gorunum', 'Görünüm', 'turkuaz', 'ayar'], ['sifre', 'Şifre ve yedek', 'yesil', 'arsiv'], ['kullanici', 'Kullanıcılar', 'kirmizi', 'kisiler'], ['kisayol', 'Kısayollar', 'turuncu', 'liste'], ['hakkinda', 'Hakkında', 'lacivert', 'soru']];
   const ilkSekme = { yedek: 'sifre', bildirimler: 'gorunum' }[q.b] || (SEK.some(x => x[0] === q.b) ? q.b : 'firma');
   setTimeout(async () => {  // Hakkında: kabul bilgisi
+    const ksa = $('#ks_ayar'); if (ksa) ksEditor(ksa);
     const b = $('#hk_oku'); if (!b) return; b.onclick = sartlarOku;
     try { const d = await GET('sartlar'); $('#hk_kabul').innerHTML = d.kabul ? `Kullanım şartları (sürüm ${esc(d.kabul.surum)}) <b>${zaman(d.kabul.tarih)}</b> tarihinde kabul edildi.` : ''; } catch (e) { /* sessiz */ }
   }, 0);
@@ -7168,6 +7262,7 @@ async function sayfaAyarlar(q = {}) {
       <br><small class="soluk">Şifre programa girişi korur; veri dosyasının kendisini şifrelemez. Bilgisayarın Windows şifresi de açık olsun.</small></p>
       <div class="islemler" style="justify-content:flex-start"><button class="ana" onclick="sifreDegistir()">Şifreyi değiştir</button><button onclick="sifreAcKapa(${!gd.acik})">${gd.acik ? 'Şifreyi kapat' : 'Şifreyi aç'}</button></div></div>
     <div class="kart" id="yedek" data-sek="sifre"><h2>Yedek</h2><div id="yd"><span class="soluk">Yükleniyor…</span></div></div>
+    <div class="kart" data-sek="kisayol"><h2>Ana sayfa kısayolları <small class="soluk" style="font-weight:400">(sağ üstteki renkli kutular; bu tarayıcıda, giren kullanıcıya göre saklanır)</small></h2><div id="ks_ayar"></div></div>
     <div class="kart hk-kart" data-sek="hakkinda"><div class="hk-bas"><img src="/basit-defter-logo.svg" alt=""><div><h2>Basit Defter</h2>
         <p>Muhasebe bilmeden kullanılan, sade bir ön muhasebe programı.</p><small class="soluk" id="hk_bilgi">Geliştiren: Taner Gören · Ücretsizdir, ticari amaç gütmez.</small><small class="hk-bayrak"><img src="/tr-bayrak.svg" alt="Türk bayrağı"> Türkiye'de geliştirildi</small><span class="hk-surum">GELİŞTİRME SÜRÜMÜ</span></div></div>
       <div class="bilgi uyari-kutu" style="margin-bottom:10px"><b>Geliştirme sürümü:</b> Basit Defter henüz geliştirme aşamasındadır ve hata içerebilir; önemli kayıtlarınızı ayrıca başka yerde de tutun ve düzenli yedek alın.</div>
@@ -7663,6 +7758,7 @@ function renklendir(b, yazi) {
   else if (b.classList.contains('tehlike')) b.classList.add('t-kirmizi');
 }
 function ikonla() {
+  menuGruplari();
   $$('#menu nav a:not([data-ikonlu])').forEach(a => { a.dataset.ikonlu = ''; if (MENU_IKON[a.dataset.m]) a.insertAdjacentHTML('afterbegin', ikonSvg(MENU_IKON[a.dataset.m])); });
   $$('button:not([data-ikonlu]), a.btn:not([data-ikonlu])').forEach(b => {
     b.dataset.ikonlu = '';

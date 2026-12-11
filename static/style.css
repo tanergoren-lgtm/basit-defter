@@ -2532,3 +2532,53 @@ body.demo-kipi .yedek-uyari { display: none !important; }
 #surum_rozet { margin: -2px 14px 6px; padding: 3px 8px; border-radius: 6px; background: #ffb547; color: #3b2a00; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-align: center; cursor: help; }
 .giris-not { display: block; margin-top: 4px; font-size: 11.5px; line-height: 1.4; color: #6b7785; text-align: center; }
 .hk-surum { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 6px; background: #ffb547; color: #3b2a00; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+
+/* Sol menü grupları (2026-12-11, menu-onerisi.png): altın, kalın başlık; tıklayınca aç / kapa; alt sayfalar küçük ve simgesiz */
+#menu nav > a { color: #fff; font-weight: 600; }
+#menu .mgrup { margin-top: 6px; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 4px; }
+#menu .mgrup-bas { display: flex; align-items: center; gap: 9px; width: 100%; margin: 0; min-height: 0; height: auto; background: none; border: 0; border-left: 3px solid transparent; border-radius: 0; box-shadow: none;
+  color: #f2a900; font: inherit; font-size: 14px; font-weight: 800; letter-spacing: .08em; line-height: 1.3; padding: clamp(4px, .7vh, 8px) 16px; cursor: pointer; text-align: left; }
+#menu .mgrup-bas:hover { background: #22303d; color: #ffc233; }
+#menu .mgrup-bas .ikon { width: 17px; height: 17px; flex: none; color: #f2a900; }
+#menu .mgrup-bas::after { content: ''; margin-left: auto; width: 6px; height: 6px; border-right: 2px solid #b58a2a; border-bottom: 2px solid #b58a2a; transform: rotate(45deg); transition: transform .15s; }
+#menu .mgrup.kapali .mgrup-bas::after { transform: rotate(-45deg); }
+#menu .mgrup.kapali .mgrup-ic { display: none; }
+#menu .mgrup.ici-aktif.kapali .mgrup-bas { background: #263646; border-left-color: #f2a900; }
+#menu .mgrup-ic a { padding-left: 42px; font-size: 14.5px; }
+#menu .mgrup-ic a .ikon { display: none; }
+@media (max-height: 780px) { #menu .mgrup-ic a { font-size: 14px; } }
+@media (max-height: 640px) { #menu .mgrup-bas { font-size: 13px; padding: 1px 16px; } #menu .mgrup { margin-top: 2px; } }
+@media (max-width: 800px) { #menu .mgrup, #menu .mgrup-ic { display: contents; } #menu .mgrup-bas { display: none; } #menu .mgrup-ic a { padding-left: 18px; } }
+
+/* Ana sayfa kısayol çubuğu (kisayol-onerisi.png): sağ üstte en çok kullanılanlar + "Diğer" açılır menüsü */
+.karsilama .ks-cubuk { justify-content: flex-end; }
+.ks-diger { position: relative; }
+.ks-menu { position: absolute; top: calc(100% + 8px); right: -10px; z-index: 40; width: 240px; padding: 8px; background: #fff; border-radius: 12px; box-shadow: 0 10px 28px rgba(15, 30, 60, .22);
+  text-align: left; display: flex; flex-direction: column; gap: 2px; cursor: default; }
+.ks-menu[hidden] { display: none; }
+.ks-menu .ks-mi { display: flex; align-items: center; gap: 0; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: var(--metin); font: inherit; font-size: 14.5px; font-weight: 500; text-align: left; cursor: pointer; min-height: 0; box-shadow: none; }
+.ks-menu .ks-mi:hover { background: #eef2f8; text-decoration: none; }
+.ks-menu .ks-mi, .ks-menu button.ks-mi { justify-content: flex-start !important; text-align: left !important; align-self: stretch; }
+.ks-menu .ks-mi .uyg-ikon { margin-right: 10px; }
+.ks-menu .uyg-ikon, .uyg:hover .ks-menu .uyg-ikon { transform: none !important; }
+.ks-menu hr { border: 0; border-top: 1px solid #e3e7ee; margin: 4px 0; }
+.ks-menu .ks-duzen { color: #1f63d8; font-weight: 600; }
+.ks-liste { display: flex; flex-direction: column; max-width: 560px; }
+.ks-sr { display: flex; align-items: center; gap: 8px; padding: 7px 6px; border-top: 1px solid #edf0f5; background: #fff; }
+.ks-sr:first-child { border-top: 0; }
+.ks-sr.yok { opacity: .55; }
+.ks-sr.suruk { opacity: .4; }
+.ks-sr.ust { box-shadow: inset 0 2px 0 #1f63d8; }
+.ks-tut { color: #aab3c2; cursor: grab; font-size: 18px; }
+.ks-ad { flex: 1; font-size: 14.5px; }
+.ks-sr .ks-yer { min-width: 76px; border-radius: 12px; font-weight: 700; font-size: 12.5px; border: 0; }
+.ks-sr .ks-yer.c { background: #e3f0ff; color: #1f63d8; }
+.ks-sr .ks-yer.d { background: #eef0f4; color: #6b7790; }
+
+/* Sol menünün en altında sabit imza: Türk bayrağı + Geliştiren: Taner Gören (2026-12-11) */
+@media (min-width: 801px) { #menu { display: flex; flex-direction: column; } #menu > * { flex-shrink: 0; } #menu nav { flex: 1 0 auto; } }
+#menu .menu-imza { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 10px 16px; background: var(--menu);
+  border-top: 1px solid rgba(255, 255, 255, .1); font-size: 11.5px; line-height: 1.25; color: #9fb0c2; }
+#menu .menu-imza img { width: 30px; height: 20px; flex: none; border-radius: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+#menu .menu-imza b { display: block; color: #fff; font-size: 13.5px; font-weight: 600; }
+@media (max-width: 800px) { #menu .menu-imza { position: static; } }
